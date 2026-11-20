@@ -1,0 +1,28 @@
+services:
+  opencode:
+    image: ghcr.io/anomalyco/opencode:2.3.2
+    container_name: opencode-2
+    # запуск web сервера (если запушен, то не доступен CLI)
+    command: serve --hostname 0.0.0.0 --port 4096
+    environment:
+      - DEEPSEEK_API_KEY=${DEEPSEEK_API_KEY}
+      # Прокси для всех исходящих запросов OpenCode, т.к. РКН заблокировали MCP сервера web поиска
+#      - ALL_PROXY=socks5://host.docker.internal:1080
+#      - NO_PROXY=localhost,127.0.0.1,::1
+    volumes:
+      # Добавляем путь до нужного проекта: - /path/to/project:/workspace
+      - ./workspace:/workspace
+      - opencode-config:/root/.config/opencode
+      - ./opencode.json:/root/.config/opencode/opencode.json:ro
+    working_dir: /workspace
+    tty: true
+    stdin_open: true
+    ports:
+      - "4096:4096" # http://localhost:4096/
+    extra_hosts:
+      # Внутри контейнера вы можете обращаться к хосту, используя host.docker.internal и любой порт,
+      # например, http://host.docker.internal:8090
+      - "host.docker.internal:host-gateway"
+
+volumes:
+  opencode-config:

@@ -1,0 +1,45 @@
+{
+  "$schema" : "https://opencode.ai/config.json",
+  "providers" : {
+    "deepseek" : {
+      "name" : "deepseek",
+      "package" : "@opencode/ai/providers/openai-compatible",
+      "env": ["DEEPSEEK_API_KEY"],
+      "settings" : {
+        "baseURL" : "https://api.deepseek.com/v1",
+        "apiKey": "{env:DEEPSEEK_API_KEY}"
+      },
+      "models" : {
+        "deepseek-flash" : {
+          "modelID" : "deepseek-flash",
+          "name" : "DeepSeek-V4.1-Flash"
+        },
+        "deepseek-v4-pro" : {
+          "modelID" : "deepseek-v4-pro",
+          "name" : "deepseek-v4-pro"
+        }
+      }
+    }
+  },
+  "permissions" : [ {
+    "action" : "read",
+    "resource" : "**/.env*",
+    "effect" : "deny"
+  }, {
+    "action" : "read",
+    "resource" : "**/.git/**",
+    "effect" : "deny"
+  }, {
+    "action" : "read",
+    "resource" : "**/.*/**",
+    "effect" : "deny"
+  }, {
+    "action" : "grep",
+    "resource" : "**/.git/**",
+    "effect" : "deny"
+  }, {
+    "action" : "grep",
+    "resource" : "**/.*/**",
+    "effect" : "deny"
+  } ]
+}
